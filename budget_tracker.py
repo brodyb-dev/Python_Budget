@@ -93,7 +93,7 @@ def calculate_total():
                       if row[1] and row[1] != "Amount" and float(row[1]) < 0)
     total_income = sum(float(row[1]) for row in WS.iter_rows(values_only=True)
                        if row[1] and row[1] != "Amount" and float(row[1]) > 0)
-    
+
     total_label.config(text=f"Total Expenses: ${-total_spent:.2f}", font=("Helvetica", 12, "bold"))
     income_label_display.config(text=f"Total Income: ${total_income:.2f}", font=("Helvetica", 12, "bold"))
     balance = total_income + total_spent
@@ -111,7 +111,11 @@ def export_to_csv():
     if not dialog or "-" not in dialog:
         status_label.config(text="Invalid input. Please enter in MM-YYYY format.")
         return
-    month, year = map(int, dialog.split('-'))
+    try:
+        month, year = map(int, dialog.split('-'))
+    except ValueError:
+        status_label.config(text="Invalid input. Please enter in MM-YYYY format.")
+        return
     if not 1 <= month <= 12 or not 2000 <= year <= 2100:
         status_label.config(text="Invalid month or year.")
         return
@@ -319,6 +323,7 @@ amount_label.grid(row=1, column=0, pady=5, padx=10, sticky="w")
 
 # Function to validate amount entry
 def validate_amount(value_if_allowed):
+    """Allows only digits and one decimal point in the amount field."""
     return value_if_allowed.replace('.', '', 1).isdigit() or value_if_allowed == ""
 
 validate_amount_cmd = root.register(validate_amount)

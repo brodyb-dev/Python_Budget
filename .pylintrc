@@ -1,0 +1,18 @@
+# Pylint settings for this 2024 learning project.
+# The code is kept close to how it was first written, so these style and
+# design checks are switched off rather than rewriting working code.
+[MAIN]
+# The Forest theme folder is third-party code, not mine.
+ignore-paths=^Forest-ttk-theme-master
+
+[MESSAGES CONTROL]
+disable=
+    line-too-long,
+    global-statement,
+    global-variable-undefined,
+    redefined-outer-name,
+    unused-variable,
+    unused-argument,
+    too-many-locals,
+    too-many-branches,
+    too-many-statements
