@@ -11,7 +11,10 @@ from openpyxl import Workbook, load_workbook
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import numpy as np
-import pdb  # Importing pdb for debugging
+
+# Data files are kept next to this script
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_FILE = os.path.join(BASE_DIR, "input_data.xlsx")
 
 # Global variables for workbook and worksheet
 WB = None
@@ -20,14 +23,14 @@ WS = None
 def setup_excel():
     """Creates and/or loads the Excel workbook."""
     global WB, WS
-    if not os.path.exists("input_data.xlsx"):
+    if not os.path.exists(DATA_FILE):
         WB = Workbook()
         WS = WB.active
         WS.title = "Data Input"
         WS.append(["Description", "Amount", "Category", "Date"])
-        WB.save("input_data.xlsx")
+        WB.save(DATA_FILE)
     else:
-        WB = load_workbook("input_data.xlsx")
+        WB = load_workbook(DATA_FILE)
         WS = WB.active
 
 setup_excel()
@@ -55,7 +58,7 @@ def save_to_excel():
             amount_value = -amount_value  # Expenses are negative
 
         WS.append([description, amount_value, category, date_str])
-        WB.save("input_data.xlsx")
+        WB.save(DATA_FILE)
         description_entry.delete(0, tk.END)
         amount_entry.delete(0, tk.END)
         income_description_entry.delete(0, tk.END)
@@ -113,7 +116,7 @@ def export_to_csv():
         status_label.config(text="Invalid month or year.")
         return
 
-    with open(f'budget_data_{month}_{year}.csv', 'w', newline='', encoding='utf-8') as file:
+    with open(os.path.join(BASE_DIR, f'budget_data_{month}_{year}.csv'), 'w', newline='', encoding='utf-8') as file:
         writer = csv.writer(file)
         writer.writerow(["Description", "Amount", "Category", "Date"])  # Add header
         for i, row in enumerate(WS.iter_rows(values_only=True)):
@@ -257,6 +260,8 @@ def update_charts(ax_pie, ax_line, canvas_pie, canvas_line):
 
 def on_treeview_double_click(event):
     """Handles double-click event to edit Treeview entries."""
+    if not tree.selection():
+        return
     item_id = tree.selection()[0]
     item_values = tree.item(item_id, 'values')
     column_index = tree.identify_column(event.x)[1:]  # Get column index
@@ -271,7 +276,7 @@ def on_treeview_double_click(event):
                 new_value = float(new_value)
             # Update the specific cell in the worksheet
             WS[int(item_id) + 1][column_index].value = new_value
-            WB.save("input_data.xlsx")
+            WB.save(DATA_FILE)
             update_gui()
         except ValueError:
             messagebox.showerror("Error", "Invalid input. Please enter a valid value.")
@@ -280,9 +285,12 @@ def on_treeview_double_click(event):
 
 def delete_row():
     """Deletes a selected row from the Treeview and Excel sheet."""
+    if not tree.selection():
+        status_label.config(text="Select a row to delete.")
+        return
     selected_item = tree.selection()[0]
     WS.delete_rows(int(selected_item) + 1)
-    WB.save("input_data.xlsx")
+    WB.save(DATA_FILE)
     update_gui()
 
 # Create the main window
@@ -292,7 +300,8 @@ root.geometry("700x725")
 
 # Apply the Forest theme
 style = ttk.Style(root)
-root.tk.call("source", r"C:\CodeProjects\Python_Budget\Forest-ttk-theme-master\forest-dark.tcl")
+THEME_FILE = os.path.join(BASE_DIR, "Forest-ttk-theme-master", "forest-dark.tcl")
+root.tk.call("source", THEME_FILE)
 style.theme_use("forest-dark")
 
 # Create a frame for input and buttons, and the chart button

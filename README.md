@@ -1,59 +1,41 @@
-Budget Tracker
-A simple and easy budget tracking application built with Python and Tkinter, designed to help you manage your expenses and income effectively.
+# Budget Tracker
 
-Features
-Expense and Income Tracking: Record and categorize your expenses and income.
+Budget Tracker is a desktop program for recording personal income and expenses. It was written in Python in 2024 with the Tkinter toolkit. Records are kept in an Excel workbook, and the program draws charts from them.
 
-Data Visualization: Generate pie and line charts to visualize spending by category and monthly balance.
+## Features
 
-CSV Export: Export your financial data to a CSV file for specific months and years.
+- An entry form for income and expenses, with a date and one of seven categories: Groceries, Utilities, Rent/Mortgage, Entertainment, Transportation, Other and Income.
+- A table of every record. Double-clicking a cell edits it, and a button deletes the selected row.
+- Running totals for income, expenses and balance.
+- A chart window with a pie chart of spending by category and a line chart of net income (income minus spending) for each month.
+- Export of a single month to a CSV file.
 
-Editable Records: Easily edit or delete records from the Treeview.
+Expenses are stored as negative amounts and income as positive amounts, so the balance is the sum of the column.
 
-Modern UI: A visually appealing interface using the Forest ttk theme.
+## Data storage
 
-Requirements
-Python 3.x
+The program reads and writes `input_data.xlsx` in the same folder as `budget_tracker.py`, using the openpyxl library. The file is created on first run. CSV exports are written to that folder as `budget_data_<month>_<year>.csv`, for example `budget_data_3_2025.csv`. Both are listed in `.gitignore` so personal data is not committed.
 
-Tkinter
+## Requirements
 
-openpyxl
+Python 3 with Tkinter, plus openpyxl, matplotlib and NumPy.
 
-matplotlib
-
-numpy
-
-Installation
-Clone the Repository:
-
-sh
-git clone https://github.com/your-username/your-repository.git
-cd your-repository
-Install Dependencies:
-
-sh
+```
 pip install openpyxl matplotlib numpy
-Usage
-Run the Application:
+```
 
-sh
+## Running
+
+```
+git clone https://github.com/brodyb-dev/Python_Budget.git
+cd Python_Budget
 python budget_tracker.py
-Enter Expense/Income:
+```
 
-Enter the description, amount, and category.
+## Credits
 
-Click "Save to Excel" to save the record.
+The dark theme is the [Forest ttk theme](https://github.com/rdbende/Forest-ttk-theme) by rdbende, included in `Forest-ttk-theme-master/` under the MIT License.
 
-View Charts:
+## License
 
-Click "Show Charts" to open the charts window and visualize your data.
-
-Export Data:
-
-Click "Export to CSV" and enter the month and year (MM-YYYY) to export data.
-
-License
-This project is licensed under the MIT License. See the LICENSE file for more details.
-
-Contributing
-Contributions are welcome! Please fork this repository and submit pull requests.
+MIT. See [LICENSE](LICENSE).
